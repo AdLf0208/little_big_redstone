@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#c:ingots/gold",
+    "P": "#c:ender_pearls",
+    "Q": "#c:gems/quartz",
+    "R": "#c:dusts/redstone",
+    "r": "little_big_redstone:redstone_bit"
+  },
+  "pattern": [
+    "PQG",
+    "PrR",
+    "PQG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "little_big_redstone:tag"
+  }
+}
