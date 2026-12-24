@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "minecraft:repeater",
+    "G": "#c:ingots/gold",
+    "R": "#c:dusts/redstone",
+    "r": "little_big_redstone:redstone_bit"
+  },
+  "pattern": [
+    "EGR",
+    "ErR",
+    "EGR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "little_big_redstone:selector"
+  }
+}

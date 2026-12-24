@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "little_big_redstone:light_gray_microchip"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "little_big_redstone:blocks/light_gray_microchip"
+}

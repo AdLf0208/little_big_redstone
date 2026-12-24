@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    " R ",
+    "R R",
+    " R "
+  ],
+  "result": {
+    "count": 8,
+    "id": "little_big_redstone:redstone_bit"
+  }
+}

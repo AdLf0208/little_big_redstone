@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "little_big_redstone:block/microchip/top/yellow",
+    "bottom": "little_big_redstone:block/microchip/bottom/yellow",
+    "side": "little_big_redstone:block/microchip/side/yellow",
+    "particle": "little_big_redstone:block/microchip/side/yellow"
+  }
+}

@@ -1,18 +1,60 @@
 id = "little_big_redstone"
 name = "Little Big Redstone"
-version = "0.2.2"
+version = "0.2.26"
 description = """A port of Little Big Redstone for Horizon: the red microchip is a block that holds a small
 redstone circuit and drives the redstone on its six faces. This slice carries the chip, its circuit
 board item, the I/O ports (an input compares the signal on its face with at least / exactly / at
 most and passes it, an output emits the configured strength weakly or strongly) and all six logic
 gates: AND and NAND (2..10 inputs), OR and XOR (2..10, analog — the greatest input, XOR only when an
-odd number are on), NOR (2..10, boolean) and NOT (one input). The circuit lives in the block
+odd number are on), NOR (2..10, boolean) and NOT (one input), plus the RS NOR latch (set and reset
+inputs, holds its last value), the T flip-flop (one input, toggles on each rising edge and stores
+the analog input), the pulse throttler (one window per rising edge, a constant strength option),
+the sequencer (a counter to a delay in weak, strong or counter mode, with auto reset and an optional
+reset port), the battery (no input, one output at the configured strength), the reader (no
+input, one output reading a container or comparator beside the microchip), the tag (an
+emitter sending its input on a label, a sensor reading the strongest ON emitter with the same
+label once enough are on), the calculator (2..10 inputs, one output: their sum in addition
+mode or the first minus the rest in subtraction mode, clamped to 0..15), the comparator
+(1..10 B inputs plus A, compared against A with at most / exactly / at least, every B or
+one of them matching, emitting A), the selector (2..10 outputs with exactly one ON:
+setter mode gives one input per output and the last ON input's own value, counter mode
+steps the ON output up or down with wrapping) and the randomizer (one input routed
+to one of 1..10 outputs at a configured chance). The circuit lives in the block
 entity's saved compound and is evaluated at the end of each level tick, so it survives a save and a
-reload. /lbr circuit <x> <y> <z> <gate> <input...> <output>, ... output <face> <strength>
-<weak|strong>, ... status and ... clear are the configuration surface. The other 15 microchip
-colours, the other 14 logic components (latch, sequencer, selector, randomizer, comparator,
-calculator, reader, battery, tag, debugger, …), the circuit-board GUI, the custom model loader and
-the logic-array items are not ported yet."""
+reload. /lbr circuit <x> <y> <z> <gate> <input...> <output>, ... latch <set> <reset> <output>,
+... tff <input> <output>, ... throttle <input> <output> [duration] [strength],
+... sequencer <input> <output> [delay] [weak|strong|counter] [on|off] [reset],
+... battery <output> [strength], ... reader <direction> <output> [item|comparator] [threshold] [<=|==|>=],
+... tag <label> <emitter...> <sensor> [threshold],
+... calculator <input...> <output> [addition|subtraction],
+... comparator <input...> <output> [strength] [all|any] [<=|==|>=] [override],
+... selector <input...> <output...> [counter|setter] [outputs] [pass|index],
+... randomizer <input> <output...> [chance],
+... output <face> <strength> <weak|strong>, ... status and ... clear are
+the configuration surface. The logic array item carries a microchip's saved board
+to another microchip: a sneak-use saves it, a plain use installs it.
+The floppy disk stores a microchip's program and installs it on another chip,
+charged the logic components and redstone bits the program is made of
+(the target chip's own items count first); an empty disk installs nothing.
+The microchip, the logic array and the floppy disk ship in all sixteen dye
+colours (one block each for the chips, one block entity type; one item each).
+An empty-hand use on a microchip opens its board as a menu whose slots list the
+saved notes; clicking a sticky note in the player's inventory puts it on the
+cursor, clicking a board slot pins it there as the saved note, and clicking a
+note's board slot with an empty cursor takes it back.
+The logic component items and the redstone bit are carried as inert items
+(they do nothing outside the board GUI).
+Every port face shows the redstone-face overlay: the jar's mark, red while
+that face is live. While the player crouches and looks at a chip, the targeted
+face wears the jar's own overlay for that direction (the six-way rotation
+tool's visual half).
+The debugger logic component's item, the
+circuit-board GUI's full editing canvas (the board opens as a menu whose slots
+pin and take sticky notes, but the jar's pixel canvas, component placement and
+wire drawing are not ported), the custom model loader (its overlay is drawn by the block
+entity renderer, not by a model loader), the rotation tool itself, the component
+inventory of the logic array and the floppy disk's program-name GUI are not
+ported yet."""
 authors = ["Swedz", "AdLf0208"]
 # The original's licence: MIT (Swedz/Little-Big-Redstone); its text and copyright notice travel
 # inside the package as LICENSE / LICENSE-NOTICE.md.
@@ -27,6 +69,6 @@ side = "both"
 capabilities = ["registries"]
 
 [native]
-game = "26.3"
-horizon = "0a875da91dbb0fdcb7ba8c42c11341aa229af51a"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

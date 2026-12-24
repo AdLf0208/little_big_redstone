@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "#c:slime_balls",
+    "#c:nuggets/iron",
+    "#c:dyes/black"
+  ],
+  "result": {
+    "count": 1,
+    "id": "little_big_redstone:black_sticky_note"
+  }
+}
