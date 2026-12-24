@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "#c:dusts/redstone",
+    "T": "minecraft:redstone_torch",
+    "r": "little_big_redstone:redstone_bit"
+  },
+  "pattern": [
+    "T  ",
+    "RrT",
+    "T  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "little_big_redstone:and_gate"
+  }
+}

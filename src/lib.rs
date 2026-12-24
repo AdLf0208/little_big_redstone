@@ -33,8 +33,9 @@ pub mod runtime;
 pub mod support;
 
 use mod_api::{
-    self, Flow, Hooks, HostSide, LevelTickPostEvent, RegisterCommandsEvent, Registrar,
-    RegistrationContext, RunModCommandEvent, ServerHost, WorldLifecycleEvent,
+    self, BlockDropsEvent, Flow, Hooks, HostSide, LevelHost, LevelTickPostEvent, MenuClickedEvent,
+    RegisterCommandsEvent, Registrar, RegistrationContext, RunModCommandEvent, ServerHost,
+    WorldLifecycleEvent,
 };
 
 /// The mod keeps no state of its own: the registry lives in `support` (one per session, shared by
@@ -75,5 +76,18 @@ impl Hooks for Mod {
     /// A world opened or closed: the registered microchips belong to the world that is going away.
     fn world_lifecycle(&self, _host: &mut dyn ServerHost, event: &mut WorldLifecycleEvent<'_>) {
         support::world_lifecycle(event);
+    }
+
+    /// A click in a menu this mod opened: the note board's slots pin and take notes
+    /// (the pin's native menus move nothing by themselves).
+    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent) {
+        support::menu_clicked(host, event);
+    }
+
+    /// A microchip broke: its drop carries the saved circuit as vanilla's
+    /// `minecraft:block_entity_data`, so placing the item brings the board back.
+    fn block_drops(&self, host: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) -> Flow {
+        support::block_drops(host, event);
+        Flow::Continue
     }
 }

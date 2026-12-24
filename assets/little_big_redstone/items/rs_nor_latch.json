@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "little_big_redstone:item/rs_nor_latch"
+  }
+}
